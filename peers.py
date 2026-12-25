@@ -31,4 +31,30 @@ def decode_compact_peers(peers: bytes):
 # for ip, port in decoded:
 #     print(f"IP: {ip}, Port: {port}")
 
+def connect_to_peer(ip: str, port: int):
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+    sock.settimeout(5)  # Set a timeout for the connection attempt
+
+    try:
+        sock.connect((ip, port))
+        print(f"Successfully connected to {ip}:{port}")
+
+        return sock
+    except (socket.timeout, OSError) as e:
+        print(f"Connection Failed: {e}")
+        sock.close()
+        return None
+   
+if __name__ == "__main__":
+
+    peer_ip = "127.0.0.1"
+    peer_port = 6881
+
+    connection = connect_to_peer(peer_ip, peer_port)
+
+    if connection:
+        connection.close()
+
 
