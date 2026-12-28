@@ -1,5 +1,6 @@
 import socket
 import struct
+from protocol import build_handshake
 
 def decode_compact_peers(peers: bytes):
 
@@ -15,21 +16,6 @@ def decode_compact_peers(peers: bytes):
         result.append((ip, port)) 
 
     return result
-
-# Sample compact peer information
-
-# sample_peers = (
-#     bytes([192, 168, 1, 10, 26, 225]) +
-#     bytes([10, 0, 0, 5, 200, 213]) +
-#     bytes([172, 16, 0, 20, 31, 144])
-# )
-
-# # Decode peers
-# decoded = decode_compact_peers(sample_peers)
-
-# # Display results
-# for ip, port in decoded:
-#     print(f"IP: {ip}, Port: {port}")
 
 def connect_to_peer(ip: str, port: int):
 
@@ -57,4 +43,11 @@ if __name__ == "__main__":
     if connection:
         connection.close()
 
+def send_handshake(sock, info_hash, peer_id):
 
+    handshake = build_handshake(info_hash, peer_id)
+
+    # Send all 68 bytes
+    sock.sendall(handshake)
+
+    print("Handshake sent successfully!")

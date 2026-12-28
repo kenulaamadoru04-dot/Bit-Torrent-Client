@@ -14,3 +14,11 @@ def build_handshake(info_hash: bytes, peer_id: bytes) -> bytes:
     handshake = (pstrlen + PROTOCOL + reserved + info_hash + peer_id)
 
     return handshake
+
+
+info_hash = b"A" * 20
+peer_id = b"B" * 20
+
+handshake = build_handshake(info_hash, peer_id)
+
+print(len(handshake))

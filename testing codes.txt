@@ -1,0 +1,19 @@
+#This belongs to peers.py
+# Sample compact peer information
+
+# sample_peers = (
+#     bytes([192, 168, 1, 10, 26, 225]) +
+#     bytes([10, 0, 0, 5, 200, 213]) +
+#     bytes([172, 16, 0, 20, 31, 144])
+# )
+
+# # Decode peers
+# decoded = decode_compact_peers(sample_peers)
+
+# # Display results
+# for ip, port in decoded:
+#     print(f"IP: {ip}, Port: {port}")
+
+
+#--------------------------------------------------#
+
